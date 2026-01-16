@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>get-ISBN⑯</title>
+</head>
+<body>
+    <form style="display:flex; flex-direction:column; align-items:center; gap:20px;"method="POST" action="/answerToISBN">
+        <input style="width:300px; height:50px;"type="text" name="book_name" placeholder="Enter the book name here">
+        <a href="#" onclick="this.closest('form').submit(); return false;">GET</a>
+         <p>This may take some time 🕰️: <%=ISBN_number%></p>
+    </form>
+   
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚Books</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class = "main">
+        <div class ="introduction">
+            <h1>RAHUL TANGRIYA</h1>
+            <h2>BOOKS I'VE READ</h2>
+            <p>Tiny summary but <strong>detailed notes for each</strong>. Use the ISBN number to find it from your local library or anywhere else.<strong> This page will constantly update as I read more</strong>, so bookmark it if you want to check back in a few months.</p>
+            <br>
+            <p>Sorted with<strong>my top recommendations up top</strong> . Sort by <a href="/sort-by-title">title</a>,<a href="/sort-by-newest"> newest</a>, or <a href="sort-by-best">best.</a></p>
+            <p>And please read<strong> this <a href="/FAQ">FAQ page</a> about these notes</strong>, if you have any questions. You can also <a href="email-me">email me.</a></p>
+            <p><a href="/add_new_book"><strong>Add a new book </strong></a>here.</p>
+            <p><input class="ai"type="submit" value='AI'disabled></input>  If you want to know the ISBN number of a book <a href="get-ISBN"><strong>click here.</strong></a></p>
+            <hr>
+            
+        </div>
+        <% if(books.length!=0){books.forEach(book=> {%>
+        <div class = "book-details">
+            <img src = "https://covers.openlibrary.org/b/isbn/<%=book.isbn%>-L.jpg" width = "100px">
+            <h2><%=book.title%></h2>
+            <h4>Date read:<%=book.posting_date%> . How strongly I recommend it:<%=book.rating%>/10</h4>
+            <p><%=book.summary%></p>
+            <form method="POST" action="/notes">
+                <input type="hidden" name="note_content" value="<%=book.notes%>"></input>
+                <input type="hidden" name="note_title" value= '<%=book.title%>' ></input>
+                <a href="#" onclick="this.closest('form').submit(); return false;">Notes</a>
+            </form>
+            <hr>
+        </div>
+        <%})}%>
+    </div>
+    
+</body>
+</html>

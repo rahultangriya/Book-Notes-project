@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📕add-new-book</title>
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+    
+    <div class="add_new_book">
+        <h1> Add your book📖.</h1>
+        <form class="add_new_book"action="/addedBook" method = "post">
+            <input type="text" name="book_title" placeholder="Title">
+            <input type=number name="book_rating" placeholder="Rating /10">
+            <input class="summary" type="text" name="book_summary" placeholder="paste your summary here">
+            <input class="notes" type="text" name="book_notes" placeholder="paste your notes here">
+            <input type='text' name="book_IBSN" placeholder="ISBN number">
+            <input type="submit" class="submit"value="Add book" >
+        </form>
+    </div>
+</body>
+</html>
